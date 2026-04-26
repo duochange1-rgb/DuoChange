@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DuoChange - USD/CDF</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-page">
+      <div class="landing-logo">
+        <img id="main-logo" src="./logo.png" alt="DuoChange Logo" />
+      </div>
+      <div class="landing-header">
+        <h1>Échange USD/CDF en RDC</h1>
+        <p>Plateforme sécurisée d'échange de devises avec système d'investissement intelligent</p>
+      </div>
+      
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3>Gains Garantis</h3>
+          <p>2% par clic, 2 fois par jour</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3>Fenêtres Horaires</h3>
+          <p>12h00 et 18h00 chaque jour</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="card-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>100% Sécurisé</h3>
+          <p>KYC et vérification d'identité</p>
+        </div>
+      </div>
+      
+      <div class="cta-buttons">
+        <button class="btn-login" onclick="showLogin()">Se connecter</button>
+        <button class="btn-register" onclick="showRegister()">Créer un compte</button>
+      </div>
+      
+      <div class="min-investment">
+        <p>Investissement minimum : 10 USD ou 23.000 FC</p>
+      </div>
+      
+      <footer class="landing-footer">
+        <p>© 2026 DuoChange RDC - Tous droits réservés</p>
+      </footer>
+    </div>
+
+    <!-- Auth Section (hidden by default) -->
+    <main class="container hidden" id="auth-section">
+      <section id="auth-view" class="card"></section>
+      <section id="app-view" class="hidden"></section>
+    </main>
+
+    <template id="auth-template">
+      <div class="modern-auth">
+        <div class="auth-icon">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" stroke-width="2">
+            <defs>
+              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2e70d9" />
+                <stop offset="100%" style="stop-color:#28a745" />
+              </linearGradient>
+            </defs>
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+        </div>
+        <h2>Connexion</h2>
+        <p class="auth-subtitle">Accédez à votre compte DuoChange</p>
+        
+        <form id="login-form">
+          <div class="form-group">
+            <label>Adresse email</label>
+            <div class="input-with-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <input type="email" name="email" placeholder="votre@email.com" required />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <div class="input-with-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" name="password" placeholder="...." pattern="\d{4,}" required />
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-primary">Se connecter</button>
+        </form>
+        
+        <div class="auth-links">
+          <p>Pas encore de compte ? <a href="#" onclick="showRegister(); return false;">S'inscrire</a></p>
+          <p><a href="#" onclick="backToLanding(); return false;">&larr; Retour à l'accueil</a></p>
+        </div>
+      </div>
+
+      <div class="modern-auth" id="register-form-container" style="display: none;">
+        <div class="auth-icon">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" stroke-width="2">
+            <defs>
+              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2e70d9" />
+                <stop offset="100%" style="stop-color:#28a745" />
+              </linearGradient>
+            </defs>
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+        </div>
+        <h2>Créer un compte</h2>
+        <p class="auth-subtitle">Rejoignez DuoChange aujourd'hui</p>
+        
+        <form id="register-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nom</label>
+              <input name="firstName" required />
+            </div>
+            <div class="form-group">
+              <label>Post-nom</label>
+              <input name="lastName" required />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Sexe</label>
+            <select name="gender" required>
+              <option value="">Choisir</option>
+              <option>Masculin</option>
+              <option>Feminin</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Date de naissance</label>
+            <input type="date" name="birthDate" required />
+          </div>
+          
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required />
+          </div>
+          
+          <div class="form-group">
+            <label>Numéro de téléphone (Orange Money / Airtel Money / M-Pesa)</label>
+            <input name="phone" placeholder="+243..." required />
+            <small>Ce numéro sera utilisé pour vos retraits d'argent</small>
+          </div>
+          
+          <div class="form-group">
+            <label>Type de pièce d'identité</label>
+            <select name="idType" required>
+              <option value="">Choisir</option>
+              <option value="passport">Passeport</option>
+              <option value="cni">Carte d'identité nationale</option>
+              <option value="permit">Permis de conduire</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Photo de la pièce d'identité</label>
+            <div class="file-upload">
+              <input type="file" name="kycImage" accept="image/*" required id="kyc-file" />
+              <label for="kyc-file" class="file-label">Cliquez pour télécharger</label>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Mot de passe (min. 4 caractères)</label>
+            <input type="password" name="password" pattern="\d{4,}" required />
+          </div>
+          
+          <div class="form-group">
+            <label>Confirmer le mot de passe</label>
+            <input type="password" name="confirmPassword" required />
+          </div>
+          
+          <div class="form-group">
+            <label>Code parrainage (optionnel)</label>
+            <input name="referredBy" placeholder="RF-XXXXXX" />
+          </div>
+          
+          <button type="submit" class="btn-primary">Créer mon compte</button>
+        </form>
+        
+        <div class="auth-links">
+          <p>Déjà inscrit ? <a href="#" onclick="showLogin(); return false;">Se connecter</a></p>
+          <p><a href="#" onclick="backToLanding(); return false;">&larr; Retour à l'accueil</a></p>
+        </div>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

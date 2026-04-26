@@ -1,0 +1,137 @@
+# Fichiers de base de données
+*.db
+*.sqlite
+*.sqlite3
+duochange.db
+
+# Fichiers d'environnement et configuration
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+config.local.py
+
+# Logs
+logs/
+*.log
+
+# Dossiers temporaires et cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Fichiers de sauvegarde
+backups/
+*.backup
+*.bak
+
+# Uploads et fichiers temporaires
+uploads/
+temp/
+tmp/
+*.tmp
+
+# Fichiers IDE et éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Systèmes d'exploitation
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Fichiers de test et couverture
+.coverage
+.pytest_cache/
+.tox/
+htmlcov/
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+
+# Documentation
+docs/_build/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Environnements virtuels
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Fichiers spécifiques à Render
+.render.yaml
+render.yaml
+
+# Fichiers de certificats SSL
+*.pem
+*.key
+*.crt
+*.csr
+
+# Fichiers de configuration locaux
+local_settings.py
+settings_local.py
+
+# Fichiers de données sensibles
+secrets/
+*.p12
+*.pfx
+
+# Fichiers de monitoring
+*.pid
+*.lock
+
+# Fichiers de performance
+*.prof
